@@ -1,0 +1,24 @@
+# Cloudflare Worker that turns "Suggest a feature" messages from the app into GitHub issues.
+# Setup and deployment: see "Feedback relay" in the repository README.
+name = "windows-centered-feedback"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+GITHUB_OWNER = "Marshmallow-Projects"
+GITHUB_REPO = "Windows-Centered"
+ISSUE_LABEL = "feature request"
+
+# At most 3 suggestions per minute from one IP address (counted per Cloudflare location).
+[[ratelimits]]
+name = "FEEDBACK_LIMITER"
+namespace_id = "2401"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
+# Secrets, set with `npx wrangler secret put <NAME>` and never committed:
+#   GITHUB_APP_ID            The GitHub App's App ID (or Client ID)
+#   GITHUB_APP_PRIVATE_KEY   The .pem private key downloaded from the GitHub App's settings

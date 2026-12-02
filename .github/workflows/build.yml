@@ -1,0 +1,78 @@
+# Tests and builds every push and pull request.
+# Pushing a version tag (e.g. v1.0.0) also publishes a GitHub release with Windows-Centered.exe.
+# The newest release is always at this stable URL, which the website's download button uses:
+#   https://github.com/Marshmallow-Projects/Windows-Centered/releases/latest/download/Windows-Centered.exe
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the feedback relay
+        working-directory: relay
+        run: npm test
+
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        shell: cmd
+        run: scripts\test.cmd
+
+      - name: Build
+        shell: cmd
+        run: scripts\build.cmd
+
+      - name: Check the tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $exeVersion = (Get-Item bin\Windows-Centered.exe).VersionInfo.ProductVersion
+          $tagVersion = $env:GITHUB_REF_NAME.TrimStart('v')
+          if ($exeVersion -ne $tagVersion) {
+            throw "Tag $env:GITHUB_REF_NAME doesn't match the version in src/AssemblyInfo.cs ($exeVersion)."
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-Centered
+          path: bin/Windows-Centered.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, relay]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-Centered
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum Windows-Centered.exe > Windows-Centered.exe.sha256
+          gh release create "$GITHUB_REF_NAME" Windows-Centered.exe Windows-Centered.exe.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Windows-Centered $GITHUB_REF_NAME" \
+            --generate-notes
