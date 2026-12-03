@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an idea for Windows-Centered
+labels: ["feature request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Please check the [existing requests](https://github.com/Marshmallow-Projects/Windows-Centered/issues?q=label%3A%22feature+request%22) first; a thumbs-up on one helps us prioritize.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation or problem, not just the solution.
+      placeholder: I use two monitors and often want to send a window to the center of the other one.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How could Windows-Centered help?
+      placeholder: A second shortcut that centers the window on the next monitor.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?

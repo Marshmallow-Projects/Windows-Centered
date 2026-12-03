@@ -1,0 +1,8 @@
+# Keeps the GitHub Actions used by CI up to date (weekly pull requests).
+# The app and the relay have no package dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

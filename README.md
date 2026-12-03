@@ -1,5 +1,9 @@
 # Windows-Centered
 
+[![Build](https://github.com/Marshmallow-Projects/Windows-Centered/actions/workflows/build.yml/badge.svg)](https://github.com/Marshmallow-Projects/Windows-Centered/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/Marshmallow-Projects/Windows-Centered)](https://github.com/Marshmallow-Projects/Windows-Centered/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/Marshmallow-Projects/Windows-Centered)](LICENSE)
+
 Center the active window with a keyboard shortcut on Windows 10 and 11. It works like **Window › Center** on macOS.
 
 Press **Win + Alt + C** and the window you're working in glides to the middle of the screen it's on. Its size doesn't change.
@@ -62,6 +66,8 @@ To uninstall:
 3. Delete the .exe and the `%APPDATA%\Windows-Centered` folder.
 
 ## Contributing
+
+Contributions are welcome! [CONTRIBUTING.md](CONTRIBUTING.md) covers how to report bugs, suggest features and open a pull request. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, see [SECURITY.md](SECURITY.md).
 
 Windows-Centered is built with the C# compiler included in the .NET Framework 4.x, which comes with every Windows 10 and 11 PC. You don't need Visual Studio or the .NET SDK.
 

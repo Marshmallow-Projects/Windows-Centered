@@ -33,7 +33,7 @@ namespace WindowsCentered
         /// The deployed relay, e.g. https://windows-centered-feedback.ACCOUNT.workers.dev/feedback.
         /// While empty, the "Suggest a feature" menu item is hidden.
         /// </summary>
-        private const string DefaultEndpoint = "";
+        private const string DefaultEndpoint = "https://windows-centered-feedback.abdulkhokhar29.workers.dev/feedback";
 
         /// <summary>Lets maintainers point a build at a local relay (`npm run dev` in relay/).</summary>
         private const string EndpointVariable = "WINDOWS_CENTERED_FEEDBACK_URL";
