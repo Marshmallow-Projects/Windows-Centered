@@ -1,0 +1,4 @@
+# Pull requests request a review from these people automatically.
+# With "Require review from Code Owners" on, their approval is needed to merge.
+* @Raze3478
+* @ViperNetwork

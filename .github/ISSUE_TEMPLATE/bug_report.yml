@@ -1,0 +1,57 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check the [existing issues](https://github.com/Marshmallow-Projects/Windows-Centered/issues) first. For security problems, see [SECURITY.md](https://github.com/Marshmallow-Projects/Windows-Centered/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, and what went wrong?
+      placeholder: I pressed Win+Alt+C on a Chrome window and it moved partly off the screen.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Press Win+Alt+C
+        3. ...
+  - type: input
+    id: app-version
+    attributes:
+      label: Windows-Centered version
+      description: Right-click Windows-Centered.exe, choose Properties, open the Details tab and read "Product version".
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      description: Press Win+R, type `winver` and press Enter.
+      placeholder: Windows 11 24H2 (build 26100)
+    validations:
+      required: true
+  - type: textarea
+    id: displays
+    attributes:
+      label: Monitors and display scaling
+      description: How many monitors, their resolutions, and the scale setting of each (Settings › System › Display).
+      placeholder: Laptop 1920×1200 at 125% + external 2560×1440 at 100%
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, a short screen recording, or which app's window was affected.

@@ -1,0 +1,25 @@
+# Build output (scripts\build.cmd, scripts\test.cmd)
+bin/
+
+# The owner's private notes and to-dos
+DEV-NOTES.md
+
+# Local AI-tooling state (ruflo / claude-flow, Claude Code)
+.claude-flow
+.swarm/
+.claude/settings.local.json
+
+# Keys and certificates must never be committed (code signing, the feedback GitHub App's private key)
+*.pfx
+*.p12
+*.pem
+
+# Feedback relay (Cloudflare Worker): dependencies, Wrangler state and local secrets
+relay/node_modules/
+relay/.wrangler/
+relay/.dev.vars
+relay/.dev.vars.*
+
+# Windows Explorer files
+Thumbs.db
+desktop.ini
